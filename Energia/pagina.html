@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avance Proyecto - Sistemas de Generación de Energía</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      scroll-behavior: smooth;
+      padding-top: 80px; /* espacio para el menú fijo */
+    }
+
+    /* 🔹 MENÚ SUPERIOR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #00ffff;
+    }
+
+    header {
+      text-align: center;
+      padding: 100px 20px 40px;
+      font-size: 3em;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffcc00, #ff66cc, #00ffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 20px #f7e14a, 0 0 40px #f7e14a; }
+      to { text-shadow: 0 0 25px #00e1ff, 0 0 50px #00e1ff; }
+    }
+
+    /* 🔹 SECCIONES */
+    section {
+      padding: 100px 20px;
+      max-width: 900px;
+      margin: auto;
+      text-align: justify;
+      line-height: 1.6;
+      font-size: 1.1em;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+      margin-bottom: 60px;
+      animation: fadeIn 2s ease;
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #f5e642;
+      font-size: 2em;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .perfil {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .perfil img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 3px solid #00ffff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 0.9em;
+      opacity: 0.7;
+    }
+
+    img.grafico {
+      width: 100%;
+      border-radius: 10px;
+      margin: 15px 0;
+      box-shadow: 0 0 10px rgba(255,255,255,0.2);
+    }
+
+    /* 🌍 SECCIÓN PROYECTO */
+    section#proyecto {
+      padding: 60px 10%;
+      color: #222;
+      background: linear-gradient(180deg, #fdfdfd, #eef4ff);
+      line-height: 1.7;
+      border-radius: 20px;
+    }
+
+    section#proyecto h1 {
+      text-align: center;
+      font-size: 2.8em;
+      color: #004aad;
+      margin-bottom: 40px;
+      text-shadow: 1px 1px 2px #ccc;
+      animation: fadeIn 1s ease;
+    }
+
+    section#proyecto h2 {
+      color: #0056d6;
+      margin-top: 40px;
+      font-size: 1.9em;
+      border-left: 6px solid #0056d6;
+      padding-left: 12px;
+    }
+
+    section#proyecto h3 {
+      color: #0077b6;
+      margin-top: 25px;
+      font-size: 1.4em;
+    }
+
+    .image-box {
+      width: 100%;
+      max-width: 800px;
+      margin: 30px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      background: none;
+      border: none;
+      padding: 0;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 20px;
+      transition: transform 0.4s ease;
+    }
+
+    .image-box:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .image-box:hover img {
+      transform: scale(1.08);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔹 MENÚ SUPERIOR -->
+  <nav>
+    <a href="#perfil">👥 Perfil</a>
+    <a href="#proyecto">⚡ Proyecto</a>
+    <a href="#funcionamiento">⚙️ Funcionamiento</a>
+    <a href="#estado">🔬 Estado del Arte</a>
+    <a href="#conclusiones">🧩 Conclusiones</a>
+  </nav>
+
+</body>
+</html>
+ <!-- 🌍 SECCIÓN COMPLETA: SISTEMAS DE GENERACIÓN DE ENERGÍA CON ESTILO MODERNO -->
+<style>
+  section#proyecto {
+    padding: 60px 10%;
+    font-family: "Poppins", sans-serif;
+    color: #222;
+    background: linear-gradient(180deg, #fdfdfd, #eef4ff);
+    line-height: 1.7;
+  }
+
+  section#proyecto h1 {
+    text-align: center;
+    font-size: 2.8em;
+    color: #004aad;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 2px #ccc;
+    animation: fadeIn 1s ease;
+  }
+
+  section#proyecto h2 {
+    color: #0056d6;
+    margin-top: 40px;
+    font-size: 1.9em;
+    border-left: 6px solid #0056d6;
+    padding-left: 12px;
+    animation: slideIn 0.8s ease;
+  }
+
+  section#proyecto h3 {
+    color: #0077b6;
+    margin-top: 25px;
+    font-size: 1.4em;
+    animation: fadeInUp 0.8s ease;
+  }
+
+  section#proyecto p, section#proyecto ul, section#proyecto ol {
+    animation: fadeInUp 1s ease;
+  }
+
+  section#proyecto ul, section#proyecto ol {
+    margin-left: 25px;
+  }
+
+  section#proyecto hr {
+    border: none;
+    height: 2px;
+    background: #c7d3ff;
+    margin: 50px 0;
+    animation: fadeIn 1s ease;
+  }
+
+  section#proyecto i {
+    background: #f1f6ff;
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+
+  /* Animaciones */
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+  @keyframes slideIn {
+    from {transform: translateX(-30px); opacity: 0;}
+    to {transform: translateX(0); opacity: 1;}
+  }
+  @keyframes fadeInUp {
+    from {transform: translateY(30px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+  }
+
+  /* Espacios para imágenes */
+  .image-box {
+  width: 100%;
+  max-width: 800px;
+  margin: 30px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  text-align: center;
+  background: none; /* 🔥 elimina el fondo blanco */
+  border: none;     /* 🔥 elimina cualquier borde heredado */
+  padding: 0;       /* 🔥 quita espacio interno */
+}
+
+.image-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+  transition: transform 0.4s ease;
+}
+
+/* Efecto al pasar el mouse */
+.image-box:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.35);
+}
+
+.image-box:hover img {
+  transform: scale(1.08);
+}
+
+</style>
+
+<section id="proyecto">
+  <h1>⚡ Sistemas de Generación de Energía – Avance del Proyecto</h1>
+
+  <h2>🟢 1. Introducción</h2>
+  <p>
+    Los sistemas de generación de energía son el conjunto de procesos y tecnologías que permiten transformar una fuente primaria —como la radiación solar, el movimiento del aire o el flujo del agua— en electricidad aprovechable.
+    Estos sistemas son esenciales para el desarrollo económico, social e industrial de la humanidad, ya que proporcionan la base energética que impulsa la producción, el transporte y las comunicaciones.
+  </p>
+  <p>
+    En las últimas décadas, la dependencia de los combustibles fósiles (carbón, gas y petróleo) ha generado problemas ambientales severos, como el calentamiento global, la contaminación del aire y la pérdida de biodiversidad. Por ello, la tendencia global se orienta hacia fuentes <b>renovables</b>, las cuales se regeneran naturalmente y producen un impacto ambiental mínimo.
+  </p>
+  <p>
+    De acuerdo con la Agencia Internacional de Energías Renovables (IRENA, 2024), más del 80 % de la nueva capacidad instalada a nivel mundial proviene de tecnologías limpias, principalmente solar y eólica.
+    Esta transición energética requiere no solo innovación tecnológica, sino también conocimiento de los principios físicos que rigen la generación eléctrica, los cuales son base de estudio en <b>Física II</b>: electricidad, magnetismo y energía.
+  </p>
+
+  <hr>
+
+  <h2>🟡 2. Tipos de Sistemas de Generación de Energía</h2>
+
+  <h3>☀️ Energía Solar</h3>
+  <p>Se fundamenta en la <b>radiación electromagnética del Sol</b>, la cual puede transformarse de dos maneras:</p>
+  <ul>
+    <li><b>Energía fotovoltaica:</b> convierte la radiación solar en electricidad mediante el efecto fotoeléctrico en celdas semiconductoras.</li>
+    <li><b>Energía térmica:</b> aprovecha el calor solar para calentar fluidos o generar vapor que mueve turbinas.</li>
+  </ul>
+  <p><b>Componentes:</b> paneles solares, inversores, controladores de carga, baterías y cableado.<br>
+  <b>Avances recientes:</b> paneles de perovskita y silicio híbrido, con eficiencias mayores al 30 %.<br>
+  <b>Ventajas:</b> energía limpia, silenciosa, modular y aplicable en zonas aisladas.<br>
+  <b>Desventajas:</b> dependencia de la irradiancia solar, costos iniciales y degradación del material.</p>
+  <div class="image-box"><img src="solar.jpg" alt="Energía Solar" class="grafico"></div>
+
+  
+
+
+
+
+
+
+  <h3>💨 Energía Eólica</h3>
+  <p>Aprovecha la <b>energía cinética del viento</b> para accionar las palas de una turbina conectada a un generador eléctrico.</p>
+  <p><b>Principio físico:</b> el viento ejerce una fuerza sobre las palas, generando un torque que hace girar un eje acoplado a un generador. Basado en el principio de inducción electromagnética de Faraday:</p>
+  <!-- 💨 Fórmula: Ley de Faraday en Energía Eólica -->
+<div style="
+  text-align: center;
+  margin: 25px auto;
+  font-size: 1.6em;
+  font-weight: 500;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  background: none; /* 🔥 quita el fondo blanco */
+  color: #000000; /* 💎 color brillante */
+  padding: 15px 35px;
+  border-radius: 12px;
+  width: fit-content;
+  text-shadow: 0 0 15px rgba(0,255,255,0.5); /* ✨ brillo */
+">
+  ε = − dΦ / dt
+</div>
+
+
+  <p><b>Ventajas:</b> energía renovable, alta eficiencia en zonas ventosas.<br>
+  <b>Desventajas:</b> variabilidad del viento, impacto visual y sonoro.<br>
+  <b>Avances:</b> turbinas flotantes marinas, aerogeneradores offshore y materiales reciclables.</p>
+
+  <div class="image-box">
+  <img src="eolica.jpg" alt="Energía Eólica" class="grafico">
+</div>
+
+  <h3>💧 Energía Hidroeléctrica</h3>
+  <p>Convierte la <b>energía potencial del agua almacenada</b> en una represa en energía cinética y luego en electricidad al mover las turbinas.</p>
+  <!-- 💧 Fórmula: Potencia hidráulica -->
+<div style="
+  text-align: center;
+  margin: 25px auto;
+  font-size: 1.6em;
+  font-weight: 500;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  background: none; /* 🔥 quita el fondo blanco */
+  color: #000000; /* 💎 color brillante */
+  padding: 15px 35px;
+  border-radius: 12px;
+  width: fit-content;
+  text-shadow: 0 0 15px rgba(0,255,255,0.5); /* ✨ brillo */
+">
+  P = ρ · g · Q · H
+</div>
+
+
+  <p><b>Ventajas:</b> alta eficiencia, capacidad de regulación.<br>
+  <b>Desventajas:</b> impacto ambiental, alteración de ecosistemas.<br>
+  <b>Avances:</b> turbinas Kaplan, mini-hidroeléctricas y sistemas reversibles de bombeo.</p>
+
+  <div class="image-box">
+  <img src="hidraulica.jpg" alt="Energía Hidroeléctrica" class="grafico">
+</div>
+
+  <h3>🌱 Energía de Biomasa</h3>
+  <p>Se origina de la combustión o descomposición de materia orgánica para producir calor o biogás.</p>
+  <ul>
+    <li>Combustión directa</li>
+    <li>Gasificación</li>
+    <li>Fermentación anaerobia</li>
+  </ul>
+  <p><b>Ventajas:</b> reducción de desechos, aprovechamiento local.<br>
+  <b>Desventajas:</b> emisión de gases, necesidad de gran volumen.<br>
+  <b>Avances:</b> biorefinerías integradas y biogás agrícola.</p>
+
+  <div class="image-box">
+  <img src="biomasa.jpg" alt="Energía de Biomasa" class="grafico">
+</div>
+
+  <h3>🌋 Energía Geotérmica</h3>
+  <p>Aprovecha el <b>calor interno de la Tierra</b> mediante vapor o agua caliente que se extrae del subsuelo.</p>
+  <p><b>Ventajas:</b> suministro constante, bajas emisiones.<br>
+  <b>Desventajas:</b> limitada a regiones volcánicas.<br>
+  <b>Avances:</b> perforación profunda y circuitos cerrados.</p>
+
+<div class="image-box">
+  <img src="geotermica.jpg" alt="Energía Geotérmica" class="grafico">
+</div>
+
+  <h3>🌊 Energía Mareomotriz o Undimotriz</h3>
+  <p>Utiliza el movimiento de las mareas u olas para generar electricidad mediante turbinas o flotadores.</p>
+  <p><b>Ventajas:</b> predecible y renovable.<br>
+  <b>Desventajas:</b> alto costo y mantenimiento.<br>
+  <b>Avances:</b> turbinas submarinas bidireccionales y plataformas híbridas.</p>
+
+  <div class="image-box">
+  <img src="mareomotriz.jpg" alt="Energía Mareomotriz" class="grafico">
+</div>
+
+  <hr>
+
+  <h2>🔵 3. Funcionamiento Eléctrico</h2>
+
+<p>
+  Los sistemas de generación convierten distintas formas de energía (solar, térmica, cinética o potencial)
+  en electricidad a través de un proceso basado en el <b>electromagnetismo</b>.
+  Cuando un conductor se mueve dentro de un campo magnético variable, se induce una corriente eléctrica
+  según la <b>Ley de Faraday</b>:
+</p>
+
+<!-- 💡 Fórmula elegante: Ley de Faraday -->
+<div style="
+  text-align: center;
+  margin: 25px auto;
+  font-size: 1.6em;
+  font-weight: 500;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  background: none; /* 🔥 quita el fondo blanco */
+  color: #000; /* 💎 color brillante */
+  padding: 15px 35px;
+  border-radius: 12px;
+  width: fit-content;
+  text-shadow: 0 0 15px rgba(0,255,255,0.5); /* ✨ brillo */
+">
+  ε = − dΦ / dt
+</div>
+
+<p>
+  <b>Etapas del proceso:</b>
+</p>
+
+<ul style="margin-left: 30px;">
+  <li><b>Generación:</b> los generadores eléctricos transforman energía mecánica en eléctrica.
+  En paneles solares, la radiación se convierte directamente en corriente continua (CC).</li>
+  <li><b>Transmisión:</b> la electricidad viaja a través de líneas de alta tensión.</li>
+  <li><b>Transformación:</b> los transformadores ajustan el voltaje según la distancia y el consumo.</li>
+  <li><b>Distribución:</b> la energía llega al usuario en baja tensión (110 V o 220 V).</li>
+</ul><br>
+
+<p>
+  La <b>potencia eléctrica</b> se calcula con:
+</p>
+
+<!-- ⚡ Fórmula de potencia -->
+<div style="
+  text-align: center;
+  margin: 25px auto;
+  font-size: 1.6em;
+  font-weight: 500;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  background: none; /* 🔥 quita el fondo blanco */
+  color: #000; /* 💎 color brillante */
+  padding: 15px 35px;
+  border-radius: 12px;
+  width: fit-content;
+  text-shadow: 0 0 15px rgba(0,255,255,0.5); /* ✨ brillo */
+">
+  P = V · I
+</div>
+
+
+<p>y en los sistemas resistivos:</p>
+
+<!-- ⚙️ Fórmula de potencia resistiva -->
+<div style="
+  text-align: center;
+  margin: 25px auto;
+  font-size: 1.6em;
+  font-weight: 500;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  background: none; /* 🔥 quita el fondo blanco */
+  color: #000; /* 💎 color brillante */
+  padding: 15px 35px;
+  border-radius: 12px;
+  width: fit-content;
+  text-shadow: 0 0 15px rgba(0,255,255,0.5); /* ✨ brillo */
+">
+P = I² · R
+</div>
+
+
+
+<p>
+  Donde <b>V</b> es el voltaje, <b>I</b> la corriente y <b>R</b> la resistencia.
+  Estas ecuaciones se relacionan directamente con las mediciones realizadas en <b>Física II</b>,
+  donde se estudian la <b>eficiencia energética</b>, la <b>disipación de calor</b> y la relación entre <b>potencia y carga</b>.
+</p>
+
+
+
+  <hr>
+
+ <h2>🔬 Estado del arte: Avances recientes en sistemas de generación de energía (2024 – 2025)</h2>
+
+<p>
+  En la actualidad, los sistemas de generación de energía representan un eje central en la transición hacia un modelo energético sostenible.
+  Durante los últimos años, las tecnologías basadas en fuentes renovables han experimentado un crecimiento sin precedentes,
+  impulsado por la necesidad de reducir las emisiones contaminantes y por los avances científicos en conversión eléctrica, almacenamiento y automatización de redes.
+</p><br>
+
+<p>
+  Entre los desarrollos más relevantes se encuentran los <b>paneles solares de perovskita</b>, que alcanzan eficiencias superiores al 30 %, superando a los tradicionales de silicio.
+  En el ámbito eólico, se han implementado <b>turbinas flotantes de eje vertical</b> capaces de operar en alta mar, donde el viento es más constante,
+  y los <b>sistemas híbridos</b> (solar + eólico + baterías) permiten mantener una generación estable en micro-redes y comunidades aisladas.
+  Asimismo, el uso de <b>baterías de litio y sodio</b>, junto con la producción de <b>hidrógeno verde</b>, está revolucionando el almacenamiento y la flexibilidad de la red eléctrica.
+</p><br>
+
+<p>
+  Los principios físicos que sustentan estos sistemas se basan en la <b>inducción electromagnética</b> descrita por <b>Faraday</b> y <b>Lenz</b>,
+  donde una variación del flujo magnético produce una corriente eléctrica:
+</p>
+
+<div style="
+  text-align: center;
+  margin: 25px auto;
+  font-size: 1.6em;
+  font-weight: 500;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  background: none; /* 🔥 quita el fondo blanco */
+  color: #000; /* 💎 color brillante */
+  padding: 15px 35px;
+  border-radius: 12px;
+  width: fit-content;
+  text-shadow: 0 0 15px rgba(0,255,255,0.5); /* ✨ brillo */
+">
+  ε = − dΦ / dt
+</div>
+
+
+
+<p>
+  Del mismo modo, las <b>leyes de conservación de la energía</b> explican cómo las distintas formas (solar, cinética, potencial o térmica)
+  se transforman en energía eléctrica aprovechable. Estas ecuaciones son aplicables a las mediciones realizadas en el curso de <b>Física II</b>,
+  como la determinación de potencia, corriente y eficiencia en circuitos o generadores.
+</p><br>
+
+<p>
+  A nivel internacional, el enfoque actual combina <b>generación distribuida</b>, <b>redes inteligentes (Smart Grids)</b> y
+  <b>control mediante inteligencia artificial</b> para optimizar el flujo eléctrico y predecir fallos en los equipos.
+  Además, los modelos computacionales permiten simular el comportamiento electromagnético de generadores, turbinas y transformadores con alta precisión.
+</p><br>
+
+<p>
+  En conclusión, el estado del arte muestra que los sistemas de generación de energía evolucionan hacia soluciones más limpias,
+  eficientes e inteligentes, donde la <b>física</b>, la <b>electrónica</b> y la <b>sostenibilidad</b> convergen.
+  Estos avances no solo mejoran la calidad del suministro energético, sino que también sirven como base práctica para aplicar
+  los conceptos de electricidad y magnetismo desarrollados en el curso.
+</p>
+
+
+
+  <hr>
+
+  <h2>🧩 5. Conclusiones</h2>
+  <p>Los sistemas de generación de energía son la base del desarrollo moderno y de la transición hacia un futuro sostenible.
+La integración de fuentes renovables, el uso de nuevas tecnologías y el conocimiento profundo de los principios físicos permiten crear soluciones energéticas más limpias y eficientes.
+La relación entre la física aplicada, la ingeniería y la tecnología impulsa la innovación en redes inteligentes, almacenamiento avanzado y energías emergentes.</p>
+
+  <hr>
+
+  <h2>📚 6. Referencias</h2>
+  <ul>
+    <li>Agencia Internacional de Energías Renovables (IRENA), 
+    <li>Taylor & Francis (2023). 
+    <li>MDPI Energies Journal, Vol. 17, N.º 8, 2024.
+    <li>JBTH Journal of Biotechnology and Thermal Hydraulics (2024)
+    <li>Wikipedia (2025).
+    <li>arXiv (2024). 
+    <li>IEA
+  </ul>
+
+</section>
+
+
+
+
+  <footer>
+    Universidad Tecnológica de Pereira | Física II | 2025
+  </footer>
+
+</body>
+</html>
+
+
